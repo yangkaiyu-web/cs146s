@@ -7,7 +7,15 @@ load_dotenv()
 NUM_RUNS_TIMES = 5
 
 # TODO: Fill this in!
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """
+Examples:
+thankyou -> uoyknaht
+testthis -> sihttset
+abcd -> dcba
+http -> ptth
+status -> sutats
+httpstatus -> sutatsptth
+"""
 
 USER_PROMPT = """
 Reverse the order of letters in the following word. Only output the reversed word, no other text:

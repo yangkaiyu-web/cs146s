@@ -70,7 +70,19 @@ TOOL_REGISTRY: Dict[str, Callable[..., str]] = {
 # ==========================
 
 # TODO: Fill this in!
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """
+There is a tool available for use which called "output_every_func_return_type", if you want to call this tool, always simply return 
+a single json text which following this syntax:
+{
+    "tool": "replace with tool name you want to call",
+    "args": 
+    {
+        // replace key and value with your content, keep empty if no content
+        "key": "value",
+        ...
+    }
+}
+"""
 
 
 def resolve_path(p: str) -> str:
@@ -87,6 +99,7 @@ def resolve_path(p: str) -> str:
 def extract_tool_call(text: str) -> Dict[str, Any]:
     """Parse a single JSON object from the model output."""
     text = text.strip()
+    print(text)
     # Some models wrap JSON in code fences; attempt to strip
     if text.startswith("```") and text.endswith("```"):
         text = text.strip("`")
